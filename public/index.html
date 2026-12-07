@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="scripts/theme.js"></script>
     <script defer src="scripts/main.js"></script>
+    <script defer src="scripts/counter-state.js"></script>
     <script defer src="scripts/counter.js"></script>
 </head>
 <body class="home-page">
@@ -17,7 +18,8 @@
         <a class="home-brand" href="index.html">Yari's Website<span>Honors Topics</span></a>
         <nav class="home-nav" aria-label="Main navigation">
             <a href="index.html" aria-current="page">Home</a>
-            <a href="#counter">Click Counter</a>
+            <a href="counter.html">Click Counter</a>
+            <a href="leaderboard.html">Leaderboard</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark Mode</button>
     </header>
@@ -40,11 +42,10 @@
                     <h2 id="counter-title">Make every<br>click count.</h2>
                     <p>Give the button a click and watch your total grow. Stay a while as the background slowly changes color.</p>
                     <p class="home-storage-note">Your clicks are saved in this browser, so you can pick up where you left off.</p>
-                    <a class="home-text-link" href="counter.html">Open the full-screen counter</a>
                 </div>
                 <div class="home-counter-controls">
                     <p class="counter-value" aria-live="polite" aria-atomic="true"><span class="counter-label">Your total clicks</span> <span id="clickCount">0</span></p>
-                    <button id="incrementButton" type="button">Add 1</button>
+                    <a class="home-button home-button-light" href="counter.html">Check Out the Counter</a>
                     <p class="home-counter-caption">One click. One more possibility.</p>
                 </div>
             </div>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every click leaves a color. Share your click counter score and see the colors other players have earned.">
+    <title>Leaderboard | Yari's Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="scripts/theme.js"></script>
+    <script defer src="scripts/counter-state.js"></script>
+    <script type="module" src="scripts/leaderboard.js"></script>
+</head>
+<body class="leaderboard-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="leaderboard-nav">
+        <a class="home-brand" href="index.html">Yari's Website<span>Honors Topics</span></a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="counter.html">Click Counter</a>
+            <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+        </nav>
+    </header>
+    <main id="main" class="leaderboard-main">
+        <div class="leaderboard-intro">
+            <p class="leaderboard-eyebrow">The click counter collection</p>
+            <h1>Every click.<br>A little more color.</h1>
+            <p>Keep clicking. Find your shade. Leave your mark on the leaderboard.</p>
+        </div>
+        <section class="leaderboard-card submission-card" aria-labelledby="submit-title">
+            <div class="submission-heading">
+                <p class="leaderboard-eyebrow">Your next entry</p>
+                <h2 id="submit-title">Make it onto the board.</h2>
+                <p>Your clicks are counted in this browser. Post your score to save it to the shared cloud leaderboard, visible on other devices. Each submission adds a new entry.</p>
+            </div>
+            <div class="score-preview">
+                <div><span class="preview-label">Your color</span><span id="previewColor" class="color-swatch" role="img" aria-label="Loading your color"></span></div>
+                <div><span class="preview-label">Your clicks</span><strong id="previewScore">0</strong></div>
+            </div>
+            <form id="leaderboardForm">
+                <label for="username">Your username</label>
+                <div class="submission-fields">
+                    <input id="username" name="username" type="text" placeholder="A name to remember" minlength="1" maxlength="24" autocomplete="nickname" required aria-describedby="usernameHint">
+                    <button id="submitScore" type="submit" disabled>Connecting…</button>
+                </div>
+                <p id="usernameHint" class="field-hint">1–24 characters. Your username, color, and score will be public.</p>
+            </form>
+            <p id="submissionStatus" class="leaderboard-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="leaderboard-card board-card" aria-labelledby="board-title">
+            <div class="board-heading">
+                <div><p class="leaderboard-eyebrow">A spectrum of persistence</p><h2 id="board-title">The leaderboard</h2></div>
+                <span class="board-limit">Top 100 · Highest scores first</span>
+            </div>
+            <p id="boardStatus" class="leaderboard-status" role="status" aria-live="polite">Loading the leaderboard…</p>
+            <button id="retryLeaderboard" class="retry-button" type="button" hidden>Try again</button>
+            <table class="leaderboard-table">
+                <caption class="visually-hidden">Click counter scores, ranked highest first</caption>
+                <thead><tr><th scope="col">Username</th><th scope="col">Color achieved</th><th scope="col">Button score</th></tr></thead>
+                <tbody id="leaderboardRows"></tbody>
+            </table>
+        </section>
+        <footer class="leaderboard-footer"><span>A small experiment. A shared collection.</span><a href="counter.html">Keep clicking ↗</a></footer>
+    </main>
+    <noscript><p class="leaderboard-noscript">Enable JavaScript to load scores and submit your entry.</p></noscript>
+</body>
+</html>

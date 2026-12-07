@@ -1,18 +1,6 @@
-const clickCountKey = 'clickCount';
-// Increase this positive number for slower colors; decrease it for faster colors.
-const clicksPerNoticeableColorChange = 30;
-// Use 0 for vivid colors, 1 for gray, or a value between them for softer colors.
-const colorMutedness = 0.64;
-let count = 0;
-
-try {
-    const savedCount = Number(localStorage.getItem(clickCountKey));
-    if (Number.isSafeInteger(savedCount) && savedCount >= 0) {
-        count = savedCount;
-    }
-} catch (error) {
-    console.warn('Saved clicks could not be loaded.', error);
-}
+const clickCountKey = ClickCounterState.storageKey;
+const clicksPerNoticeableColorChange = ClickCounterState.clicksPerNoticeableColorChange;
+let count = ClickCounterState.readScore();
 const countDisplay = document.getElementById('clickCount');
 const incrementButton = document.getElementById('incrementButton');
 const bubbleLayer = document.getElementById('counterBubbles');
@@ -27,15 +15,9 @@ function updateCounter() {
     if (document.body.classList.contains('home-page')) {
         return;
     }
-    // Each channel cycles at its own speed; "noticeable" is an approximate visual guide.
-    const colorProgress = count / clicksPerNoticeableColorChange;
     const isDark = document.documentElement.dataset.theme === 'dark';
     const brightness = isDark ? 0.42 : 1;
-    // Reduce each channel's distance from gray as mutedness increases.
-    const colorAmplitude = 125 * (1 - Math.max(0, Math.min(1, colorMutedness)));
-    const red = Math.round((130 + colorAmplitude * Math.sin(colorProgress * 0.74 - Math.PI / 2)) * brightness);
-    const green = Math.round((130 + colorAmplitude * Math.sin(colorProgress * 1.06 - Math.PI / 2)) * brightness);
-    const blue = Math.round((130 + colorAmplitude * Math.sin(colorProgress * 1.42 + Math.PI / 2)) * brightness);
+    const [red, green, blue] = ClickCounterState.colorForScore(count).map(channel => Math.round(channel * brightness));
     document.body.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
 
     // Choose readable text as the background moves between light and dark colors.
@@ -71,7 +53,8 @@ function releaseBubbles() {
     }
 }
 
-incrementButton.addEventListener('click', () => {
+incrementButton?.addEventListener('click', () => {
+    if (count >= Number.MAX_SAFE_INTEGER) return;
     count++;
     try {
         localStorage.setItem(clickCountKey, count.toString());
